@@ -7,11 +7,7 @@ export const maxDuration = 60;
 
 const client = new OpenAI({
   baseURL: process.env.OLLAMA_BASE_URL,
-  apiKey: 'ollama', // unused by Ollama, but the SDK requires a non-empty value
-  defaultHeaders: {
-    'CF-Access-Client-Id': process.env.CF_ACCESS_CLIENT_ID,
-    'CF-Access-Client-Secret': process.env.CF_ACCESS_CLIENT_SECRET,
-  },
+  apiKey: process.env.VCS_API_SECRET,
 });
 
 export async function POST(req) {
